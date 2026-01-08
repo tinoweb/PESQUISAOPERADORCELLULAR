@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://tinoweb.com.br/consulta-operadora/sitemap.xml
+
+# Bloquear arquivos desnecessários
+Disallow: /vendor/
+Disallow: /composer.json
+Disallow: /composer.lock
+Disallow: /proxy.php
+Disallow: /*.json$
+Disallow: /*?*

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Operadora - Descubra a Operadora de qualquer Número | TinoWeb</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- Meta Tags SEO -->
+    <meta name="description" content="Consulta gratuita de operadora de telefone. Descubra a operadora de qualquer número celular ou fixo com base na portabilidade numérica. Rápido, simples e sem cadastro.">
+    <meta name="keywords" content="consulta operadora, operadora telefone, consulta número, portabilidade numérica, qual operadora, consultar operadora, ABR Telecom, operadora celular, operadora fixo, DDD telefone, consulta grátis">
+    <meta name="author" content="TinoWeb">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="pt-br">
+    <meta name="geo.region" content="BR">
+    <meta name="geo.placename" content="Brasil">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tinoweb.com.br/consulta-operadora/">
+    <meta property="og:title" content="Consulta Operadora - Descubra a Operadora de qualquer Número">
+    <meta property="og:description" content="Consulta gratuita de operadora de telefone. Descubra a operadora de qualquer número celular ou fixo com base na portabilidade numérica.">
+    <meta property="og:image" content="https://tinoweb.com.br/logo/logo.png">
+    <meta property="og:site_name" content="TinoWeb">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://tinoweb.com.br/consulta-operadora/">
+    <meta property="twitter:title" content="Consulta Operadora - Descubra a Operadora de qualquer Número">
+    <meta property="twitter:description" content="Consulta gratuita de operadora de telefone. Descubra a operadora de qualquer número celular ou fixo.">
+    <meta property="twitter:image" content="https://tinoweb.com.br/logo/logo.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://tinoweb.com.br/consulta-operadora/">
+    
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Consulta Operadora",
+        "description": "Consulta gratuita de operadora de telefone com base na portabilidade numérica",
+        "url": "https://tinoweb.com.br/consulta-operadora/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BRL"
+        },
+        "provider": {
+            "@type": "Organization",
+            "name": "TinoWeb",
+            "url": "https://tinoweb.com.br"
+        }
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        :root {
+            --dark-blue: #1a237e;
+            --medium-blue: #3949ab;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .result-card {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-phone-alt text-3xl text-purple-600"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">Consulta Operadora</h1>
+                        <p class="text-sm text-gray-600">Descubra a operadora e estado de qualquer número</p>
+                        <p class="text-xs text-gray-500 mt-1">Consulta gratuita com base na portabilidade numérica</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-500">Desenvolvido por</span>
+                    <span class="font-semibold text-purple-600">TinoWeb</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Search Card -->
+            <div class="glass-effect rounded-2xl shadow-2xl p-8 mb-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-3">Consultar Número</h2>
+                    <p class="text-gray-600">Digite o número de telefone completo com DDD</p>
+                </div>
+
+                <form id="searchForm" class="space-y-6">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-phone text-gray-400 text-xl"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="telefone" 
+                            name="telefone" 
+                            placeholder="(19) 99915-9303"
+                            class="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-500 transition-all duration-200 outline-none"
+                            maxlength="20"
+                            required
+                        >
+                        <div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+                            <button 
+                                type="button" 
+                                id="clearBtn"
+                                class="text-gray-400 hover:text-gray-600 transition-colors"
+                            >
+                                <i class="fas fa-times-circle text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button 
+                            type="submit" 
+                            id="searchBtn"
+                            class="px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 text-white font-semibold rounded-xl hover:from-purple-700 hover:to-purple-800 focus:ring-4 focus:ring-purple-300 transition-all duration-200 transform hover:scale-105 flex items-center space-x-3"
+                        >
+                            <i class="fas fa-search"></i>
+                            <span>Consultar Operadora</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="hidden mt-8">
+                    <div class="flex flex-col items-center justify-center py-8">
+                        <div class="loading-spinner mb-4"></div>
+                        <p class="text-gray-600 font-medium">Consultando operadora...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Card -->
+            <div id="resultCard" class="hidden">
+                <div class="glass-effect rounded-2xl shadow-2xl p-8 result-card">
+                    <div class="text-center mb-6">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                            <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Resultado da Consulta</h3>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <div class="flex items-center justify-center mb-4">
+                            <div class="text-center">
+                                <p class="text-sm text-gray-500 mb-2">Número Consultado</p>
+                                <p id="resultTelefone" class="text-2xl font-bold text-gray-800"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl p-6 border border-gray-200">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-sim-card text-purple-600 text-xl mr-3"></i>
+                                <h4 class="font-semibold text-gray-700">Operadora</h4>
+                            </div>
+                            <p id="resultOperadora" class="text-xl font-bold text-gray-800"></p>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-6 border border-gray-200">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-map-marker-alt text-purple-600 text-xl mr-3"></i>
+                                <h4 class="font-semibold text-gray-700">Estado</h4>
+                            </div>
+                            <p id="resultEstado" class="text-xl font-bold text-gray-800"></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center">
+                        <button 
+                            id="newSearchBtn"
+                            class="px-6 py-3 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition-colors duration-200 flex items-center space-x-2"
+                        >
+                            <i class="fas fa-redo"></i>
+                            <span>Nova Consulta</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Card -->
+            <div id="errorCard" class="hidden">
+                <div class="glass-effect rounded-2xl shadow-2xl p-8">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-3xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Erro na Consulta</h3>
+                        <p id="errorMessage" class="text-gray-600 mb-6"></p>
+                        <button 
+                            id="retryBtn"
+                            class="px-6 py-3 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors duration-200 flex items-center space-x-2 mx-auto"
+                        >
+                            <i class="fas fa-redo"></i>
+                            <span>Tentar Novamente</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SEO Content Section -->
+    <section class="bg-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Sobre a Consulta de Operadora</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">🔍 Como funciona?</h3>
+                        <p class="text-gray-600 mb-4">
+                            Nossa ferramenta de consulta de operadora utiliza dados atualizados da portabilidade numérica para identificar 
+                            qual operadora de telefonia pertence qualquer número no Brasil. Seja celular ou fixo, descubra em segundos.
+                        </p>
+                        <p class="text-gray-600">
+                            A consulta é totalmente gratuita, rápida e não requer cadastro. Basta digitar o número com DDD 
+                            e obter o resultado instantaneamente.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-3">📱 Portabilidade Numérica</h3>
+                        <p class="text-gray-600 mb-4">
+                            A portabilidade numérica permite que você mantenha seu número de telefone mesmo ao mudar de operadora. 
+                            Por isso, é importante consultar qual operadora atual do número antes de fazer ligações.
+                        </p>
+                        <p class="text-gray-600">
+                            Com nossa consulta, você evita tarifas diferenciadas e conhece a operadora atual 
+                            de qualquer número de telefone no Brasil.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">🏢 Operadoras Disponíveis</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-purple-600">📱</span>
+                            <span class="text-gray-700">Vivo</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-blue-600">📱</span>
+                            <span class="text-gray-700">Claro</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-red-600">📱</span>
+                            <span class="text-gray-700">TIM</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-yellow-600">📱</span>
+                            <span class="text-gray-700">Oi</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-green-600">📱</span>
+                            <span class="text-gray-700">Nextel</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-indigo-600">📱</span>
+                            <span class="text-gray-700">Algar</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-pink-600">📱</span>
+                            <span class="text-gray-700">Sercomtel</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-orange-600">📱</span>
+                            <span class="text-gray-700">Outras</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-3">🎯 Por que usar nossa consulta?</h3>
+                    <div class="grid md:grid-cols-3 gap-6 text-sm">
+                        <div class="bg-purple-50 rounded-lg p-4">
+                            <div class="text-purple-600 text-2xl mb-2">⚡</div>
+                            <h4 class="font-semibold text-gray-800 mb-1">Rápido e Instantâneo</h4>
+                            <p class="text-gray-600">Resultado em segundos, sem esperas</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <div class="text-blue-600 text-2xl mb-2">🆓</div>
+                            <h4 class="font-semibold text-gray-800 mb-1">Totalmente Grátis</h4>
+                            <p class="text-gray-600">Sem custos ou taxas escondidas</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <div class="text-green-600 text-2xl mb-2">🔄</div>
+                            <h4 class="font-semibold text-gray-800 mb-1">Dados Atualizados</h4>
+                            <p class="text-gray-600">Base atualizada com portabilidade</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Dúvidas Frequentes</h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">❓ A consulta é realmente gratuita?</h4>
+                            <p class="text-gray-600">Sim! Nossa consulta de operadora é 100% gratuita, sem custos ocultos ou necessidade de cadastro.</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">❓ Funciona para números fixos e celulares?</h4>
+                            <p class="text-gray-600">Sim! Consultamos tanto números de telefones fixos quanto celulares de todas as operadoras do Brasil.</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">❓ Como funciona a portabilidade numérica?</h4>
+                            <p class="text-gray-600">A portabilidade permite manter o mesmo número ao mudar de operadora. Nossa base considera essas mudanças.</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">❓ Preciso instalar algum aplicativo?</h4>
+                            <p class="text-gray-600">Não! Nossa consulta funciona diretamente no navegador, sem necessidade de instalar aplicativos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5" style="background: var(--dark-blue) !important; border-top: 2px solid var(--medium-blue);">
+        <div class="container">
+            <div class="row">
+                <!-- Sobre TinoWeb -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="text-warning mb-3">
+                        <img src="https://app.tinoweb.com.br/logo/logo.png" alt="TinoWeb" height="30" class="me-2">
+                        TinoWeb
+                    </h5>
+                    <p class="small">Soluções digitais inovadoras para seu negócio. Ferramentas, consultas, automações e muito mais.</p>
+                    <div class="social-links">
+                        <a href="https://rb.gy/brdupc" class="btn btn-success btn-sm me-2 mb-2" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Apps e Ferramentas -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="text-warning mb-3">🛠️ Apps &amp; Ferramentas</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="https://app.tinoweb.com.br" class="text-light text-decoration-none">🌐 Site de Apps</a></li>
+                        <li><a href="./" class="text-light text-decoration-none">📸 Tirar Foto Online</a></li>
+                        <li><a href="https://app.tinoweb.com.br/letras-diferentes/" class="text-light text-decoration-none">✨ Letras Diferentes</a></li>
+                        <li><a href="https://app.tinoweb.com.br/converter-maiusculas-minusculas/" class="text-light text-decoration-none">🔤 Converter Texto</a></li>
+                        <li><a href="https://app.tinoweb.com.br/inverter-texto/" class="text-light text-decoration-none">🔄 Inverter Texto</a></li>
+                        <li><a href="https://app.tinoweb.com.br/texto-de-cabeca-para-baixo/" class="text-light text-decoration-none">🙃 Texto de Cabeça para Baixo</a></li>
+                        <li><a href="https://app.tinoweb.com.br/texto-em-palavras/" class="text-light text-decoration-none">📝 Texto em Palavras</a></li>
+                    </ul>
+                </div>
+
+                <!-- Consultas e Serviços -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="text-warning mb-3">🔍 Consultas &amp; Serviços</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="https://consultaplaca.store" class="text-light text-decoration-none">🚗 Consulta Placa Completa</a></li>
+                        <li><a href="https://placa.tinowebservices.com" class="text-light text-decoration-none">🚙 Consultas Veiculares</a></li>
+                        <li><a href="https://apiplaca.blogweb.space" class="text-light text-decoration-none">🔧 API Placa</a></li>
+                        <li><a href="https://app.tinoweb.com.br/consultar-cpf/" class="text-light text-decoration-none">🔍 Consulta CPF</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">📞 Consulta CNPJ</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">📋 Relatórios Detalhados</a></li>
+                    </ul>
+                    <p class="small text-success">
+                        <i class="fab fa-whatsapp"></i> Suporte: (19) 99865-5727
+                    </p>
+                </div>
+
+                <!-- Cursos e Comunidade -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="text-warning mb-3">🎓 Cursos &amp; Comunidade</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="https://curso-copiarsite.tinowebservices.com" class="text-light text-decoration-none">😎 Curso Copiar Site</a></li>
+                        <li><a href="https://chat.whatsapp.com/EaPveDjc6MtFsoJjp9CY0L" class="text-light text-decoration-none">😎 Grupo NetWork Labs</a></li>
+                        <li><a href="https://tinowebservices.com/" class="text-light text-decoration-none">🌐 Ofertas Validadas</a></li>
+                        <li><a href="https://checkout.perfectpay.com.br/pay/PPU38CPOHCO" class="text-light text-decoration-none">✅ Ferramenta Editar Site</a></li>
+                    </ul>
+                    
+                    <div class="mt-3">
+                        <h6 class="text-info small">🚀 Dica para Importadores:</h6>
+                        <p class="small">Transforme links do Yupoo em catálogos profissionais!</p>
+                        <a href="https://www.youtube.com/watch?v=_hRBKJpskmU" class="btn btn-outline-info btn-sm" target="_blank">
+                            🎥 Ver Tutorial
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Linha de Separação -->
+            <hr class="my-4" style="border-color: var(--medium-blue);">
+
+            <!-- Links Rápidos -->
+            <div class="row">
+                <div class="col-md-8">
+                    <h6 class="text-warning mb-2">🔗 Links Rápidos</h6>
+                    <div class="row small">
+                        <div class="col-md-6">
+                            <a href="https://comentarioyt.tinowebservices.com" class="text-light text-decoration-none d-block mb-1">
+                                🧪 Testar: Extrair Comentários
+                            </a>
+                            <a href="https://comentarioyt.tinowebservices.com/sales.html" class="text-light text-decoration-none d-block mb-1">
+                                💰 Comprar: Extrator Pro
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <span class="text-light d-block mb-1">📱 Hashtags: #ImportacaoChina #Yupoo</span>
+                            <span class="text-light d-block mb-1">🏷️ #CatalogoDeProdutos #FerramentaGratis</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="small text-light mb-1">
+                        Desenvolvido com ❤️ pela equipe TinoWeb
+                    </p>
+                    <p class="small text-light">
+                        © 2026 TinoWeb - Todos os direitos reservados
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Formatação do telefone
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 2) {
+                    value = `(${value}`;
+                } else if (value.length <= 7) {
+                    value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+                } else if (value.length <= 11) {
+                    value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+                } else {
+                    value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7, 11)}`;
+                }
+            }
+            e.target.value = value;
+        });
+
+        // Limpar campo
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            document.getElementById('telefone').value = '';
+            document.getElementById('telefone').focus();
+        });
+
+        // Submissão do formulário
+        document.getElementById('searchForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const telefone = document.getElementById('telefone').value.trim();
+            if (!telefone) {
+                showError('Por favor, digite um número de telefone.');
+                return;
+            }
+
+            // Mostrar loading
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('errorCard').classList.add('hidden');
+            document.getElementById('searchBtn').disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('telefone', telefone);
+
+                const response = await fetch('proxy.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.operadora) {
+                    showResult(data);
+                } else {
+                    showError(data.error || 'Não foi possível consultar a operadora. Tente novamente.');
+                }
+            } catch (error) {
+                showError('Erro de conexão. Verifique sua internet e tente novamente.');
+            } finally {
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('searchBtn').disabled = false;
+            }
+        });
+
+        // Mostrar resultado
+        function showResult(data) {
+            document.getElementById('resultTelefone').textContent = data.telefone;
+            document.getElementById('resultOperadora').textContent = data.operadora || 'Não encontrada';
+            document.getElementById('resultEstado').textContent = data.estado || 'Não encontrado';
+            
+            document.getElementById('resultCard').classList.remove('hidden');
+            document.getElementById('errorCard').classList.add('hidden');
+        }
+
+        // Mostrar erro
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorCard').classList.remove('hidden');
+            document.getElementById('resultCard').classList.add('hidden');
+        }
+
+        // Nova consulta
+        document.getElementById('newSearchBtn').addEventListener('click', function() {
+            document.getElementById('telefone').value = '';
+            document.getElementById('telefone').focus();
+            document.getElementById('resultCard').classList.add('hidden');
+            document.getElementById('errorCard').classList.add('hidden');
+        });
+
+        // Tentar novamente
+        document.getElementById('retryBtn').addEventListener('click', function() {
+            document.getElementById('searchForm').dispatchEvent(new Event('submit'));
+        });
+
+        // Foco inicial
+        document.getElementById('telefone').focus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# Dependências PHP
+/vendor/
+composer.lock
+
+# Cache e logs
+/cache/
+/logs/
+*.cache
+*.log
+
+# Arquivos de configuração sensíveis
+.env
+.env.local
+.env.production
+config.local.php
+
+# Arquivos temporários
+*.tmp
+*.temp
+temp/
+tmp/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE e editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Arquivos de backup
+*.bak
+*.backup
+*.old
+
+# Arquivos de diagnóstico (produção)
+check.php
+phpinfo.php
+install.sh
+
+# Uploads
+uploads/
+files/
+
+# Certificados SSL
+*.pem
+*.key
+*.crt
+
+# Logs do servidor
+error.log
+access.log
+
+# Arquivos de cache do navegador
+.cache/
+
+# Arquivos de build
+/dist/
+/build/
+
+# Node.js (se usado no futuro)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testes
+/coverage/
+/tests/coverage/
+
+# Documentação gerada
+/docs/api/
+
+# Banco de dados
+*.sqlite
+*.db
+*.sql.gz
+
+# Arquivos de exportação
+*.export
+*.backup.sql
